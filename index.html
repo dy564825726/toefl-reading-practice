@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL 阅读填空练习</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans CJK SC',system-ui,sans-serif;background:#f0f4f8;min-height:100vh;color:#1a1a2e}
+.page{display:none;max-width:640px;margin:0 auto;padding:20px 16px}
+.page.active{display:block}
+.container{background:#fff;border-radius:20px;padding:30px 24px;box-shadow:0 10px 40px rgba(0,0,0,.08);margin-bottom:20px;text-align:center}
+.badge{display:inline-block;background:#e8f0fe;color:#1967d2;font-size:12px;padding:3px 10px;border-radius:20px;font-weight:600;margin-bottom:14px}
+h1{font-size:20px;margin-bottom:6px}
+h2{font-size:17px;margin-bottom:14px}
+.subtitle{font-size:13px;color:#666;margin-bottom:22px}
+.group-card{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.group-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.group-card .gname{font-size:15px;font-weight:600;color:#1a1a2e}
+.group-card .ginfo{font-size:12px;color:#888;margin-top:2px}
+.group-card .garrow{font-size:18px;color:#cbd5e1}
+.error-card{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:10px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;text-align:left}
+.error-card .eword{font-size:15px;font-weight:600;color:#c41e3a;font-family:'Courier New',monospace}
+.error-card .estats{font-size:12px;color:#888;text-align:right}
+.btn{display:inline-block;padding:12px 24px;font-size:14px;font-weight:600;border:none;border-radius:12px;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-primary{background:#1967d2;color:#fff}
+.btn-primary:hover{background:#1557b0}
+.btn-light{background:#e8f0fe;color:#1967d2}
+.btn-light:hover{background:#d2e3fc}
+.btn-danger{background:#fee8e8;color:#c41e3a}
+.btn-danger:hover{background:#fdd}
+.btn-full{width:100%}
+.sentence-box{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:20px;margin-bottom:18px;text-align:left;font-size:15px;line-height:2.2;color:#334155}
+.word-display{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:28px;margin-bottom:18px;text-align:center}
+.word-prefix{font-size:32px;font-weight:700;color:#1a1a2e;letter-spacing:2px;vertical-align:middle}
+.hint-bar{background:#fef9e7;border:1px solid #f9d71c;border-radius:10px;padding:9px 13px;margin-bottom:18px;font-size:12px;color:#856404;text-align:left}
+.translation-hint{background:#e8f5e9;border:1px solid #81c784;border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:13px;color:#2e7d32;text-align:center;font-weight:600}
+.letter-input{width:34px;height:42px;text-align:center;font-size:20px;font-weight:700;border:none;border-bottom:3px solid #1967d2;background:#e8f0fe;border-radius:5px 5px 0 0;margin:0 3px;outline:none;color:#1967d2;font-family:'Courier New',monospace;vertical-align:middle}
+.letter-input:focus{background:#d2e3fc;border-bottom-color:#1557b0}
+.letter-input.filled{background:#d2e3fc}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;font-size:14px;font-weight:600;display:none}
+.feedback.correct{display:block;background:#e6f7e6;color:#1a8a1a;border:1px solid #b7e6b7}
+.feedback.incorrect{display:block;background:#fee8e8;color:#c41e3a;border:1px solid #f5c6c6}
+.correct-word{font-weight:700;font-size:15px}
+.progress-bar{background:#e2e8f0;border-radius:10px;height:6px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:#1967d2;border-radius:10px;transition:width .3s}
+.nav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.nav-top .back-btn{font-size:14px;color:#1967d2;cursor:pointer;background:none;border:none;font-weight:600;padding:4px 0}
+.empty-state{padding:40px 20px;color:#94a3b8;font-size:14px}
+.empty-state .icon{font-size:40px;margin-bottom:12px}
+.clear-btn{margin-top:16px}
+.letter-row{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sentence-box .word-prefix{font-size:15px;font-weight:700;color:#1967d2;letter-spacing:1px;vertical-align:baseline}
+.sentence-box .letter-input{width:22px;height:22px;font-size:15px;font-weight:700;border:none;border-bottom:2px solid #1967d2;background:#e8f0fe;border-radius:3px 3px 0 0;margin:0 1px;color:#1967d2;font-family:'Courier New',monospace;vertical-align:baseline;padding:0}
+.sentence-box .letter-row{gap:1px;vertical-align:baseline;align-items:baseline}
+</style>
+</head>
+<body>
+
+<div class="page active" id="homePage">
+  <div class="container">
+    <h1>TOEFL 阅读填空练习</h1>
+    <p class="subtitle">共 503 个单词 · 逐字母填空 · 自动记录错词</p>
+  </div>
+  <div id="groupList"></div>
+  <div class="container" style="margin-top:4px">
+    <button class="btn btn-light btn-full" onclick="showPage('errorPage')">错词本</button>
+  </div>
+</div>
+
+<div class="page" id="quizPage">
+  <div class="container">
+    <div class="nav-top">
+      <button class="back-btn" onclick="confirmExit()">&#8592; 返回</button>
+      <span class="badge" id="quizBadge">第 1 / 100 题</span>
+      <span style="width:60px"></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:1%"></div></div>
+    <div id="quizContent"></div>
+    <div class="feedback" id="feedback"></div>
+    <div style="margin-top:14px">
+      <button class="btn btn-light" id="prevBtn" onclick="prevQuestion()" style="display:none;margin-right:8px">上一题</button>
+      <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">检查答案</button>
+      <button class="btn btn-light" id="nextBtn" onclick="nextQuestion()" style="display:none">下一题</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="errorPage">
+  <div class="container">
+    <div class="nav-top">
+      <button class="back-btn" onclick="showPage('homePage')">&#8592; 返回</button>
+      <h2>错词本</h2>
+      <span style="width:60px"></span>
+    </div>
+  </div>
+  <div id="errorList"></div>
+  <div class="container clear-btn" id="clearBtnContainer" style="display:none">
+    <button class="btn btn-danger btn-full" onclick="clearErrors()">清空错词记录</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const allWords = [
+["and",76],
+["the",74],
+["of",41],
+["to",30],
+["like",24],
+["in",22],
+["such",19],
+["is",18],
+["which",16],
+["are",12],
+["artistic",10],
+["as",10],
+["between",10],
+["by",10],
+["can",10],
+["for",10],
+["have",10],
+["it",10],
+["people",10],
+["social",10],
+["with",9],
+["allow",8],
+["also",8],
+["however",8],
+["including",8],
+["natural",8],
+["that",8],
+["their",8],
+["thinking",8],
+["water",8],
+["ways",8],
+["work",8],
+["cultural",7],
+["from",7],
+["acquisition",6],
+["approach",6],
+["awareness",6],
+["complex",6],
+["conditions",6],
+["connection",6],
+["consists",6],
+["developed",6],
+["enables",6],
+["evidence",6],
+["first",6],
+["food",6],
+["fuels",6],
+["human",6],
+["hunting",6],
+["illness",6],
+["information",6],
+["life",6],
+["make",6],
+["often",6],
+["organisms",6],
+["over",6],
+["poor",6],
+["powerful",6],
+["resources",6],
+["sewage",6],
+["shells",6],
+["skills",6],
+["specifically",6],
+["spread",6],
+["students",6],
+["systematically",6],
+["they",6],
+["understand",6],
+["was",6],
+["when",6],
+["while",6],
+["geological",5],
+["ocean",5],
+["researchers",5],
+["studying",5],
+["use",5],
+["ability",4],
+["activity",4],
+["advanced",4],
+["affect",4],
+["against",4],
+["agriculture",4],
+["ancient",4],
+["appears",4],
+["areas",4],
+["arrival",4],
+["aspects",4],
+["away",4],
+["because",4],
+["breaking",4],
+["burning",4],
+["challenge",4],
+["chemical",4],
+["crucial",4],
+["daily",4],
+["decreases",4],
+["define",4],
+["defined",4],
+["designed",4],
+["drama",4],
+["driven",4],
+["during",4],
+["dynamic",4],
+["easier",4],
+["encompass",4],
+["eras",4],
+["eruptions",4],
+["establishes",4],
+["events",4],
+["example",4],
+["exemplified",4],
+["exhibits",4],
+["factors",4],
+["form",4],
+["frequency",4],
+["fundamental",4],
+["help",4],
+["helps",4],
+["how",4],
+["immigrants",4],
+["include",4],
+["increase",4],
+["individuals",4],
+["intellectual",4],
+["interactions",4],
+["into",4],
+["investigations",4],
+["just",4],
+["known",4],
+["language",4],
+["large",4],
+["legs",4],
+["literature",4],
+["look",4],
+["made",4],
+["male",4],
+["marked",4],
+["memory",4],
+["might",4],
+["missions",4],
+["most",4],
+["need",4],
+["oceans",4],
+["on",4],
+["one",4],
+["only",4],
+["or",4],
+["orbiting",4],
+["originated",4],
+["patterns",4],
+["planets",4],
+["precipitation",4],
+["produce",4],
+["produced",4],
+["protect",4],
+["rain",4],
+["rapidly",4],
+["reduce",4],
+["region",4],
+["regularly",4],
+["remains",4],
+["removing",4],
+["renewed",4],
+["retrieve",4],
+["rise",4],
+["rural",4],
+["seeking",4],
+["selective",4],
+["signals",4],
+["sites",4],
+["some",4],
+["spanning",4],
+["square",4],
+["store",4],
+["strong",4],
+["structures",4],
+["style",4],
+["surfaces",4],
+["system",4],
+["technique",4],
+["tell",4],
+["temperature",4],
+["this",4],
+["time",4],
+["together",4],
+["trends",4],
+["underground",4],
+["underneath",4],
+["up",4],
+["urban",4],
+["used",4],
+["vegetation",4],
+["vibrant",4],
+["wind",4],
+["witnessed",4],
+["broad",3],
+["conclusions",3],
+["create",3],
+["currents",3],
+["derives",3],
+["ecosystems",3],
+["inductive",3],
+["influence",3],
+["involves",3],
+["now",3],
+["population",3],
+["principles",3],
+["times",3],
+["window",3],
+["about",2],
+["absorption",2],
+["accumulation",2],
+["activities",2],
+["adapt",2],
+["adaptations",2],
+["adapted",2],
+["advantageous",2],
+["ago",2],
+["air",2],
+["allowing",2],
+["allows",2],
+["along",2],
+["ancestors",2],
+["animals",2],
+["archaeological",2],
+["architecture",2],
+["artificial",2],
+["artists",2],
+["arts",2],
+["associated",2],
+["atmospheric",2],
+["attempted",2],
+["back",2],
+["based",2],
+["be",2],
+["becomes",2],
+["before",2],
+["beliefs",2],
+["better",2],
+["blood",2],
+["bodily",2],
+["brain",2],
+["buildings",2],
+["built",2],
+["businesses",2],
+["causes",2],
+["cells",2],
+["centimeter",2],
+["change",2],
+["changes",2],
+["characterized",2],
+["choices",2],
+["cities",2],
+["climate",2],
+["coastlines",2],
+["coherent",2],
+["colder",2],
+["collect",2],
+["collected",2],
+["collective",2],
+["common",2],
+["communicate",2],
+["community",2],
+["composers",2],
+["compounds",2],
+["concentration",2],
+["connect",2],
+["conquests",2],
+["consideration",2],
+["considered",2],
+["construct",2],
+["conversely",2],
+["cooking",2],
+["cooperative",2],
+["creatures",2],
+["critical",2],
+["crystals",2],
+["cycling",2],
+["debates",2],
+["depending",2],
+["despite",2],
+["did",2],
+["discipline",2],
+["distinctive",2],
+["diversity",2],
+["dominated",2],
+["each",2],
+["effects",2],
+["emotions",2],
+["empire",2],
+["enabling",2],
+["encourage",2],
+["energy",2],
+["enhance",2],
+["enhances",2],
+["enriching",2],
+["enters",2],
+["environments",2],
+["equipped",2],
+["era",2],
+["eruption",2],
+["escape",2],
+["essential",2],
+["established",2],
+["establishment",2],
+["european",2],
+["evaluating",2],
+["eventually",2],
+["evolved",2],
+["examine",2],
+["examines",2],
+["excess",2],
+["exemplify",2],
+["exerted",2],
+["expensive",2],
+["experience",2],
+["explains",2],
+["facilities",2],
+["far",2],
+["feedback",2],
+["feeding",2],
+["field",2],
+["footprints",2],
+["forming",2],
+["foundation",2],
+["full",2],
+["function",2],
+["functionally",2],
+["functions",2],
+["fused",2],
+["gets",2],
+["global",2],
+["governing",2],
+["governments",2],
+["greatest",2],
+["greenhouse",2],
+["habitat",2],
+["habitats",2],
+["harsh",2],
+["has",2],
+["hazard",2],
+["his",2],
+["history",2],
+["humans",2],
+["hunted",2],
+["ideas",2],
+["identifying",2],
+["impact",2],
+["impluses",2],
+["improve",2],
+["incoming",2],
+["influenced",2],
+["ingeniously",2],
+["inherently",2],
+["innovation",2],
+["instance",2],
+["institutions",2],
+["intense",2],
+["interact",2],
+["its",2],
+["key",2],
+["kinds",2],
+["later",2],
+["layers",2],
+["learn",2],
+["let",2],
+["lived",2],
+["logical",2],
+["long",2],
+["losses",2],
+["lungs",2],
+["makes",2],
+["manage",2],
+["marine",2],
+["material",2],
+["matter",2],
+["may",2],
+["meat",2],
+["meticulously",2],
+["military",2],
+["models",2],
+["more",2],
+["movement",2],
+["musicians",2],
+["narrative",2],
+["nature",2],
+["necessity",2],
+["new",2],
+["no",2],
+["nutrients",2],
+["nuts",2],
+["observations",2],
+["once",2],
+["own",2],
+["paleontologists",2],
+["particularly",2],
+["parts",2],
+["peers",2],
+["periods",2],
+["physical",2],
+["place",2],
+["play",2],
+["played",2],
+["political",2],
+["pollution",2],
+["populations",2],
+["predict",2],
+["predicting",2],
+["prehistoric",2],
+["pressed",2],
+["process",2],
+["processing",2],
+["product",2],
+["production",2],
+["promiting",2],
+["promoting",2],
+["provide",2],
+["provides",2],
+["providing",2],
+["pull",2],
+["reached",2],
+["reasoning",2],
+["redistribute",2],
+["regulating",2],
+["reign",2],
+["replicate",2],
+["requires",2],
+["resource",2],
+["reusable",2],
+["reveals",2],
+["riding",2],
+["rock",2],
+["role",2],
+["rotation",2],
+["scarce",2],
+["serve",2],
+["service",2],
+["several",2],
+["show",2],
+["significant",2],
+["silk",2],
+["simulate",2],
+["since",2],
+["sit",2],
+["skylines",2],
+["skyscrapers",2],
+["small",2],
+["societies",2],
+["solid",2],
+["space",2],
+["spatial",2],
+["species",2],
+["stability",2],
+["strategies",2],
+["strcutures",2],
+["stretch",2],
+["study",2],
+["suffered",2],
+["support",2],
+["surprise",2],
+["survival",2],
+["sustainable",2],
+["symphonies",2],
+["technologics",2],
+["than",2],
+["there",2],
+["thought",2],
+["tiny",2],
+["transform",2],
+["transmit",2],
+["travels",2],
+["uncover",2],
+["under",2],
+["undergo",2],
+["unearthing",2],
+["upward",2],
+["usually",2],
+["varied",2],
+["vegetables",2],
+["visitors",2],
+["volcanic",2],
+["voyages",2],
+["warmth",2],
+["we",2],
+["weapons",2],
+["what",2],
+["wheels",2],
+["within",2],
+["without",2],
+["It",1],
+["accumulate",1],
+["carried",1],
+["depositing",1],
+["elite",1],
+["families",1],
+["held",1],
+["limited",1],
+["majority",1],
+["materials",1],
+["power",1],
+["sea",1],
+["slows",1],
+["upstream",1]
+];
+
+const translations = {
+"the":"这/那",
+"to":"到/向",
+"such":"这样的",
+"artistic":"艺术的",
+"as":"作为",
+"between":"在...之间",
+"can":"能/可以",
+"have":"有",
+"people":"人们",
+"social":"社会的",
+"also":"也",
+"however":"然而",
+"including":"包括",
+"natural":"自然的",
+"thinking":"思考",
+"water":"水",
+"ways":"方式",
+"work":"工作",
+"cultural":"文化的",
+"from":"从",
+"acquisition":"获得",
+"approach":"方法",
+"awareness":"意识",
+"complex":"复杂的",
+"conditions":"条件",
+"connection":"连接",
+"consists":"由...组成",
+"developed":"发达的",
+"enables":"使能够",
+"evidence":"证据",
+"human":"人类",
+"hunting":"狩猎",
+"illness":"疾病",
+"information":"信息",
+"often":"经常",
+"organisms":"生物体",
+"over":"超过",
+"poor":"贫困的",
+"powerful":"强大的",
+"resources":"资源",
+"sewage":"污水",
+"shells":"贝壳",
+"skills":"技能",
+"specifically":"具体地",
+"spread":"传播",
+"systematically":"系统地",
+"was":"是",
+"geological":"地质的",
+"ocean":"海洋",
+"researchers":"研究人员",
+"use":"使用",
+"ability":"能力",
+"activity":"活动",
+"advanced":"先进的",
+"affect":"影响",
+"against":"反对",
+"agriculture":"农业",
+"ancient":"古代的",
+"appears":"出现",
+"areas":"区域",
+"arrival":"到达",
+"aspects":"方面",
+"away":"远离",
+"breaking":"打破",
+"burning":"燃烧",
+"challenge":"挑战",
+"chemical":"化学的",
+"crucial":"关键的",
+"daily":"每日的",
+"decreases":"减少",
+"define":"定义",
+"defined":"定义的",
+"designed":"设计的",
+"drama":"戏剧",
+"driven":"驱动的",
+"during":"在...期间",
+"dynamic":"动态的",
+"easier":"更容易的",
+"eras":"时代",
+"eruptions":"喷发",
+"events":"事件",
+"exemplified":"例证的",
+"exhibits":"展示",
+"factors":"因素",
+"frequency":"频率",
+"fundamental":"基本的",
+"helps":"帮助",
+"immigrants":"移民",
+"include":"包括",
+"increase":"增加",
+"individuals":"个体",
+"intellectual":"智力的",
+"interactions":"互动",
+"into":"进入",
+"investigations":"调查",
+"just":"仅仅",
+"known":"已知的",
+"language":"语言",
+"legs":"腿",
+"literature":"文学",
+"memory":"记忆",
+"might":"可能",
+"missions":"任务",
+"need":"需要",
+"oceans":"海洋",
+"orbiting":"轨道运行",
+"originated":"起源于",
+"patterns":"模式",
+"planets":"行星",
+"precipitation":"降水",
+"produced":"生产的",
+"rain":"雨",
+"rapidly":"快速地",
+"reduce":"减少",
+"region":"区域",
+"regularly":"定期地",
+"remains":"剩余物",
+"removing":"移除",
+"renewed":"更新的",
+"retrieve":"取回",
+"rise":"上升",
+"rural":"农村的",
+"seeking":"寻找",
+"selective":"选择性的",
+"signals":"信号",
+"some":"一些",
+"spanning":"跨越",
+"square":"广场",
+"strong":"强壮的",
+"structures":"结构",
+"surfaces":"表面",
+"system":"系统",
+"technique":"技术",
+"tell":"告诉",
+"temperature":"温度",
+"together":"一起",
+"trends":"趋势",
+"underground":"地下的",
+"up":"向上",
+"urban":"城市的",
+"used":"使用的",
+"vibrant":"充满活力的",
+"witnessed":"目击",
+"conclusions":"结论",
+"create":"创造",
+"currents":"洋流",
+"derives":"源自",
+"ecosystems":"生态系统",
+"inductive":"归纳的",
+"influence":"影响",
+"involves":"涉及",
+"population":"人口",
+"principles":"原则",
+"times":"时代",
+"window":"窗口",
+"about":"关于",
+"absorption":"吸收",
+"accumulation":"积累",
+"activities":"活动",
+"adapt":"适应",
+"adaptations":"适应",
+"adapted":"适应的",
+"advantageous":"有利的",
+"allowing":"允许",
+"allows":"允许",
+"ancestors":"祖先",
+"animals":"动物",
+"archaeological":"考古的",
+"architecture":"建筑",
+"artificial":"人造的",
+"artists":"艺术家",
+"arts":"艺术",
+"associated":"相关的",
+"atmospheric":"大气的",
+"attempted":"尝试",
+"back":"返回",
+"based":"基于",
+"before":"在...之前",
+"beliefs":"信仰",
+"better":"更好的",
+"blood":"血液",
+"bodily":"身体的",
+"buildings":"建筑物",
+"built":"建造",
+"businesses":"企业",
+"causes":"原因",
+"cells":"细胞",
+"centimeter":"厘米",
+"change":"改变",
+"changes":"变化",
+"characterized":"以...为特征",
+"choices":"选择",
+"cities":"城市",
+"climate":"气候",
+"coastlines":"海岸线",
+"coherent":"连贯的",
+"colder":"更冷的",
+"collect":"收集",
+"collected":"收集的",
+"collective":"集体的",
+"common":"共同的",
+"communicate":"交流",
+"community":"社区",
+"concentration":"浓度",
+"connect":"连接",
+"conquests":"征服",
+"consideration":"考虑",
+"considered":"考虑的",
+"construct":"建造",
+"conversely":"相反地",
+"cooking":"烹饪",
+"cooperative":"合作的",
+"creatures":"生物",
+"critical":"批判性的",
+"crystals":"晶体",
+"cycling":"循环",
+"debates":"辩论",
+"depending":"取决于",
+"despite":"尽管",
+"did":"做",
+"discipline":"学科",
+"distinctive":"独特的",
+"diversity":"多样性",
+"dominated":"主导的",
+"each":"每个",
+"effects":"效果",
+"emotions":"情感",
+"empire":"帝国",
+"enabling":"使能够",
+"energy":"能源",
+"enhance":"增强",
+"enhances":"增强",
+"enriching":"丰富的",
+"enters":"进入",
+"environments":"环境",
+"equipped":"装备的",
+"era":"时代",
+"eruption":"喷发",
+"escape":"逃脱",
+"essential":"必要的",
+"establishment":"建立",
+"european":"欧洲的",
+"evaluating":"评估",
+"eventually":"最终",
+"evolved":"进化",
+"examines":"检查",
+"excess":"过剩",
+"exemplify":"例证",
+"exerted":"施加",
+"expensive":"昂贵的",
+"experience":"经验",
+"explains":"解释",
+"facilities":"设施",
+"feedback":"反馈",
+"feeding":"喂养",
+"footprints":"脚印",
+"forming":"形成",
+"foundation":"基础",
+"full":"完整的",
+"function":"功能",
+"functionally":"功能上",
+"functions":"功能",
+"gets":"得到",
+"global":"全球的",
+"governing":"治理",
+"governments":"政府",
+"greatest":"最大的",
+"greenhouse":"温室",
+"habitat":"栖息地",
+"habitats":"栖息地",
+"harsh":"严酷的",
+"hazard":"危险",
+"history":"历史",
+"humans":"人类",
+"hunted":"狩猎",
+"ideas":"想法",
+"identifying":"识别",
+"impact":"影响",
+"impluses":"冲动",
+"improve":"改善",
+"incoming":" incoming",
+"influenced":"影响的",
+"ingeniously":"巧妙地",
+"inherently":"固有地",
+"innovation":"创新",
+"instance":"例子",
+"institutions":"机构",
+"intense":"强烈的",
+"interact":"互动",
+"its":"它的",
+"key":"关键的",
+"kinds":"种类",
+"layers":"层",
+"learn":"学习",
+"let":"让",
+"lived":"居住",
+"logical":"逻辑的",
+"losses":"损失",
+"lungs":"肺",
+"makes":"制作",
+"manage":"管理",
+"material":"材料",
+"matter":"物质",
+"may":"可能",
+"meat":"肉",
+"meticulously":"一丝不苟地",
+"military":"军事的",
+"models":"模型",
+"movement":"运动",
+"musicians":"音乐家",
+"narrative":"叙述",
+"nature":"自然",
+"necessity":"必要性",
+"nutrients":"营养物",
+"nuts":"坚果",
+"observations":"观察",
+"paleontologists":"古生物学家",
+"particularly":"特别地",
+"parts":"部分",
+"peers":"同龄人",
+"periods":"时期",
+"physical":"物理的",
+"place":"放置",
+"play":"扮演",
+"played":"播放",
+"political":"政治的",
+"pollution":"污染",
+"populations":"种群",
+"predicting":"预测",
+"prehistoric":"史前的",
+"processing":"加工",
+"production":"生产",
+"provides":"提供",
+"providing":"提供",
+"pull":"拉",
+"reached":"到达",
+"reasoning":"推理",
+"redistribute":"重新分配",
+"regulating":"调节",
+"reign":"统治",
+"replicate":"复制",
+"requires":"需要",
+"resource":"资源",
+"reusable":"可重复使用的",
+"reveals":"揭示",
+"riding":"骑行",
+"rotation":"旋转",
+"scarce":"稀缺的",
+"serve":"服务",
+"service":"服务",
+"several":"几个",
+"show":"显示",
+"significant":"重要的",
+"silk":"丝绸",
+"simulate":"模拟",
+"skylines":"天际线",
+"skyscrapers":"摩天大楼",
+"small":"小的",
+"societies":"社会",
+"solid":"固体的",
+"space":"空间",
+"spatial":"空间的",
+"species":"物种",
+"stability":"稳定性",
+"strategies":"策略",
+"strcutures":"结构",
+"stretch":"伸展",
+"suffered":"遭受",
+"support":"支持",
+"surprise":"惊讶",
+"survival":"生存",
+"sustainable":"可持续的",
+"symphonies":"交响乐",
+"technologics":"技术",
+"thought":"想法",
+"transform":"转变",
+"transmit":"传输",
+"travels":"旅行",
+"uncover":"揭露",
+"under":"在...下",
+"undergo":"经历",
+"unearthing":"发掘",
+"upward":"向上",
+"usually":"通常",
+"varied":"多样的",
+"visitors":"访客",
+"volcanic":"火山的",
+"voyages":"航行",
+"warmth":"温暖",
+"we":"我们",
+"weapons":"武器",
+"wheels":"轮子",
+"within":"在...内",
+"without":"没有",
+"accumulate":"积累",
+"carried":"携带",
+"depositing":"沉积",
+"elite":"精英",
+"families":"家庭",
+"limited":"有限的",
+"majority":"多数",
+"materials":"材料",
+"power":"力量",
+"slows":"减慢",
+"upstream":"上游"
+};
+
+const PG = {};
+function addPG(words, prefix, len, sentences) {
+  words.forEach(function(w) {
+    PG[w] = {prefix: prefix, length: len, groupWords: words.slice(), sentence: sentences[w] || ""};
+  });
+}
+
+addPG(["ago","air","and","are"], "a", 3, {
+  "ago": "These early forms of art show that even long ___BLANK___, people had deep feelings about life.",
+  "air": "It helps ___BLANK___, water, and nutrients circulate through the soil.",
+  "and": "Plants communicate ___BLANK___ respond to environmental changes around them.",
+  "are": "Dark galaxies ___BLANK___ nearly impossible to detect using conventional optical telescopes."
+});
+addPG(["allow","along"], "al", 5, {
+  "allow": "Social norms ___BLANK___ people to coordinate their behavior in groups effectively.",
+  "along": "Coastlines stretch ___BLANK___ the edges of continents where land meets the sea."
+});
+addPG(["be","by"], "b", 2, {
+  "be": "Students should ___BLANK___ encouraged to think critically about what they read.",
+  "by": "Climate change is driven ___BLANK___ both natural processes and human activities."
+});
+addPG(["because","becomes"], "bec", 7, {
+  "because": "Conformity ___BLANK___ harmful when it discourages independent judgment and critical thinking.",
+  "becomes": "The study of plant communication ___BLANK___ increasingly important for modern agriculture."
+});
+addPG(["brain","broad"], "br", 5, {
+  "brain": "Critical thinking skills enable scholars to identify logical fallacies and construct coherent arguments in the ___BLANK___.",
+  "broad": "Its ___BLANK___ applications continue to shape our understanding of living systems and support solutions to global challenges."
+});
+addPG(["composers","compounds"], "comp", 9, {
+  "composers": "Modern ___BLANK___ blend traditional techniques with digital technology to create new works.",
+  "compounds": "Biochemistry explores biomolecules such as proteins, carbohydrates, and nucleic ___BLANK___."
+});
+addPG(["encompass","encourage"], "enco", 9, {
+  "encompass": "This field ___BLANK___ the exploration of ocean currents, marine ecosystems, and geological structures.",
+  "encourage": "Their comments could ___BLANK___ me and help me see what to improve next."
+});
+addPG(["established","establishes"], "estab", 11, {
+  "established": "The university ___BLANK___ a new research center for environmental studies last year.",
+  "establishes": "This theory ___BLANK___ a clear connection between diet and long-term health outcomes."
+});
+addPG(["examine","example"], "exa", 7, {
+  "examine": "Students should carefully ___BLANK___ the evidence before drawing conclusions from the data.",
+  "example": "Biochemistry plays a vital role in diverse fields, contributing to innovations in areas like crop improvement, for ___BLANK___."
+});
+addPG(["far","for"], "f", 3, {
+  "far": "Researchers have come ___BLANK___ in understanding the molecular basis of life and its applications.",
+  "for": "Oceanographers use advanced technology to monitor conditions that are vital ___BLANK___ sustaining ocean health."
+});
+addPG(["field","first"], "fi", 5, {
+  "field": "Logical reasoning extends across disciplines, from mathematics to philosophy to the natural sciences, shaping each ___BLANK___.",
+  "first": "On weekdays I finish my most important tasks ___BLANK___, and in the evening I try to exercise or talk with friends."
+});
+addPG(["food","form"], "fo", 4, {
+  "food": "In response to threats, plants may release chemicals that make them less palatable as ___BLANK___.",
+  "form": "Traditional models suggest that galaxies ___BLANK___ through gas accumulation and star formation over time."
+});
+addPG(["fuels","fused"], "fu", 5, {
+  "fuels": "Human activities such as burning fossil ___BLANK___ contribute significantly to global climate change.",
+  "fused": "Modern artists blend old techniques with new technology, including ___BLANK___ glass methods, to create contemporary pieces."
+});
+addPG(["has","his","how"], "h", 3, {
+  "has": "The Indian pangolin ___BLANK___ scaled skin that protects it from predators when threatened.",
+  "his": "Joan Miro never called himself a surrealist, but ___BLANK___ contemporaries did.",
+  "how": "Traditional models explain ___BLANK___ galaxies form through gas accumulation and star formation."
+});
+addPG(["held","help"], "he", 4, {
+  "held": "Where is the class being ___BLANK___ this afternoon? I need to know the room number.",
+  "help": "If you need ___BLANK___, contact a librarian through the chat service at any time."
+});
+addPG(["in","is","it"], "i", 2, {
+  "in": "Dark galaxies are nearly impossible to detect ___BLANK___ conventional optical telescopes.",
+  "is": "Logical reasoning ___BLANK___ a cornerstone of academic methodology and scientific inquiry.",
+  "it": "Oceanography ___BLANK___ the study of the physical, chemical, and biological aspects of the ocean."
+});
+addPG(["large","later"], "la", 5, {
+  "large": "Wetlands provide habitats for wildlife and manage floodwaters across ___BLANK___ areas of the region.",
+  "later": "Once more people try the product, some of them can become loyal customers ___BLANK___."
+});
+addPG(["life","like"], "li", 4, {
+  "life": "Prehistoric art and religion provide invaluable insights into the spiritual ___BLANK___ of early humans.",
+  "like": "Biochemistry plays a vital role in diverse fields, contributing to innovations in areas ___BLANK___ crop improvement and pollution control."
+});
+addPG(["long","look"], "lo", 4, {
+  "long": "These early forms of art show that even ___BLANK___ ago, people had deep feelings and questions about life.",
+  "look": "___BLANK___ at the four squares that indicate where the following sentence could be added to the passage."
+});
+addPG(["made","make","male"], "ma", 4, {
+  "made": "The staff members were friendly, which ___BLANK___ it a pleasant place to study between classes.",
+  "make": "To ___BLANK___ the best use of available resources, researchers use advanced satellite technology.",
+  "male": "In some species, the ___BLANK___ is responsible for building the nest and protecting the young."
+});
+addPG(["marine","marked"], "mar", 6, {
+  "marine": "This field encompasses the exploration of ocean currents, ___BLANK___ ecosystems, and geological structures.",
+  "marked": "The Renaissance was ___BLANK___ by a renewed interest in classical learning and the arts."
+});
+addPG(["more","most"], "mo", 4, {
+  "more": "Dark galaxies were ___BLANK___ common in the early universe than they are today.",
+  "most": "At school, ___BLANK___ students follow common rules for speaking respectfully and turning in assignments on time."
+});
+addPG(["new","now"], "n", 3, {
+  "new": "Researchers are continuously uncovering ___BLANK___ ways that plants interact with each other and their environment.",
+  "now": "___BLANK___ that we have increased our building size, the bookstore has been busier than ever before."
+});
+addPG(["of","on","or"], "o", 2, {
+  "of": "Oceanography is the study ___BLANK___ the physical, chemical, and biological aspects of the ocean.",
+  "on": "Social norms depend ___BLANK___ shared expectations within a community or a group of people.",
+  "or": "Some researchers propose that turbulence within gas clouds might prevent the gas from collapsing ___BLANK___ form stars."
+});
+addPG(["one","own"], "o", 3, {
+  "one": "___BLANK___ hypothesis is that high levels of UV radiation prevented gas in dark galaxies from cooling.",
+  "own": "Social media often rewards popular opinions, so individuals may repeat trends instead of sharing their ___BLANK___ ideas."
+});
+addPG(["once","only"], "on", 4, {
+  "once": "___BLANK___ more people try the product, some of them can become loyal customers later on.",
+  "only": "Plants were considered to release root exudates ___BLANK___ in small amounts under normal conditions."
+});
+addPG(["predict","pressed"], "pre", 7, {
+  "predict": "Geologists study rock layers and environmental factors to ___BLANK___ conditions and understand how Earth changes.",
+  "pressed": "The professor ___BLANK___ the students to provide solid evidence for each of their claims."
+});
+addPG(["process","produce","product","protect","provide"], "pro", 7, {
+  "process": "Developing proficiency in logical reasoning enhances the ability to solve complex problems in any decision-making ___BLANK___.",
+  "produce": "Corn plants may release chemicals that ___BLANK___ specific signals when attacked by caterpillars.",
+  "product": "Once more people try the ___BLANK___, some of them can become loyal customers later.",
+  "protect": "To ___BLANK___ the land while preserving natural coastal systems, engineers look for innovative solutions.",
+  "provide": "Prehistoric art and religion ___BLANK___ invaluable insights into the spiritual life of early humans."
+});
+addPG(["promiting","promoting"], "prom", 9, {
+  "promiting": "The university is ___BLANK___ a new program in environmental science and sustainability.",
+  "promoting": "The government is ___BLANK___ sustainable development through new policies and incentives."
+});
+addPG(["rock","role"], "ro", 4, {
+  "rock": "Geologists study ___BLANK___ formations and fossils to understand ancient environments and Earth's history.",
+  "role": "Biochemistry plays a vital ___BLANK___ in diverse fields including agriculture, environmental science, and pharmacology."
+});
+addPG(["sea","sit"], "s", 3, {
+  "sea": "By tracking ___BLANK___ surface temperatures, currents, and salinity, researchers contribute to understanding climate change.",
+  "sit": "The lounge is a quiet space where students can ___BLANK___ and study between classes."
+});
+addPG(["since","sites"], "si", 5, {
+  "since": "___BLANK___ we have both wanted a short and relaxing trip, this nearby city seems like a good choice.",
+  "sites": "Archaeologists discover ancient artifacts at excavation ___BLANK___ around the world, revealing details about past civilizations."
+});
+addPG(["store","study","style"], "st", 5, {
+  "store": "Plants can ___BLANK___ resources in their roots and retrieve them when environmental conditions change.",
+  "study": "By ___BLANK___ them, researchers can better understand the evolution of human thought and spirituality.",
+  "style": "Collaborative leadership is more effective in most company settings, regardless of management ___BLANK___."
+});
+addPG(["students","studying"], "stud", 8, {
+  "students": "At school, ___BLANK___ follow common rules for speaking respectfully and turning in assignments on time.",
+  "studying": "The lounge is a quiet space for ___BLANK___ and reading between classes."
+});
+addPG(["than","that","they","this"], "th", 4, {
+  "than": "Roman art was more influential ___BLANK___ Roman law in shaping European culture and intellectual traditions.",
+  "that": "One of Rome's most important contributions was the idea ___BLANK___ laws should be written and publicly known.",
+  "they": "Dark galaxies contain vast amounts of gas, but ___BLANK___ have few, if any, stars visible to us.",
+  "this": "___BLANK___ technique is a cornerstone of academic methodology used across many scientific disciplines."
+});
+addPG(["their","there"], "th", 5, {
+  "their": "___BLANK___ work is vital for sustaining ocean health and preserving marine biodiversity for future generations.",
+  "there": "According to the passage, ___BLANK___ used to be a mistaken view that plants did not actively interact with their surroundings."
+});
+addPG(["time","tiny"], "ti", 4, {
+  "time": "Take your ___BLANK___ to review your answers carefully before submitting the final exam.",
+  "tiny": "These ___BLANK___ organisms play a crucial role in the ecosystem by decomposing organic matter."
+});
+addPG(["underneath","understand"], "under", 10, {
+  "underneath": "The roots grow ___BLANK___ the surface, spreading in all directions to absorb water and nutrients.",
+  "understand": "By studying ancient artifacts, researchers can better ___BLANK___ the evolution of human thought and spirituality."
+});
+addPG(["vegetables","vegetation"], "veget", 10, {
+  "vegetables": "Modern biochemistry has contributed to innovations in crop improvement, including disease-resistant ___BLANK___.",
+  "vegetation": "Desert animals have adapted to survive with minimal ___BLANK___ and scarce water sources in harsh conditions."
+});
+addPG(["what","when"], "wh", 4, {
+  "what": "___BLANK___ can be inferred about the purpose of electrical signals that plants release when threatened?",
+  "when": "Please check the store map for specific departments ___BLANK___ you need help locating particular items."
+});
+addPG(["which","while"], "wh", 5, {
+  "which": "The neighboring corn plants release a chemical known as MBOA, ___BLANK___ makes them less palatable to caterpillars.",
+  "while": "Deductive reasoning starts with general principles, ___BLANK___ inductive thinking involves drawing broad generalizations from specific observations."
+});
+addPG(["wind","with"], "wi", 4, {
+  "wind": "___BLANK___ will be light, around 10 kilometers per hour, with mostly clear skies expected throughout the day.",
+  "with": "You can practice basketball or play games ___BLANK___ your friends at the campus sports center."
+});
+
+// ==================== GROUPS (persisted in localStorage) ====================
+const validWords = allWords.filter(function(w) { return w[0] !== "hfwDIqVQFkw" && w[0] !== "roger"; });
+const totalValid = validWords.length;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function getGroups() {
+  const stored = localStorage.getItem('toefl_groups');
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length === 5) return parsed;
+    } catch(e) {}
+  }
+  const shuffled = shuffle(validWords.map(function(w){return w[0];}));
+  const groupSize = Math.ceil(totalValid / 5);
+  const groups = [];
+  for (let i = 0; i < 5; i++) {
+    groups.push(shuffled.slice(i * groupSize, (i + 1) * groupSize));
+  }
+  localStorage.setItem('toefl_groups', JSON.stringify(groups));
+  return groups;
+}
+
+let groups = getGroups();
+let currentGroup = -1;
+let currentQuestions = [];
+let currentIndex = 0;
+let answered = false;
+let answerHistory = [];
+
+// ==================== ERROR TRACKING ====================
+function getErrors() {
+  try { return JSON.parse(localStorage.getItem('toefl_errors') || '{}'); }
+  catch(e) { return {}; }
+}
+function saveErrors(errors) {
+  localStorage.setItem('toefl_errors', JSON.stringify(errors));
+}
+function recordError(word, isCorrect) {
+  const errors = getErrors();
+  if (!errors[word]) errors[word] = {total: 0, wrong: 0};
+  errors[word].total++;
+  if (!isCorrect) errors[word].wrong++;
+  saveErrors(errors);
+}
+function clearErrors() {
+  if (confirm('确定要清空所有错词记录吗？')) {
+    localStorage.removeItem('toefl_errors');
+    renderErrorPage();
+  }
+}
+
+// ==================== NAVIGATION ====================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(pageId).classList.add('active');
+  if (pageId === 'homePage') renderHome();
+  if (pageId === 'errorPage') renderErrorPage();
+}
+
+function renderHome() {
+  const container = document.getElementById('groupList');
+  container.innerHTML = '';
+  groups.forEach(function(g, i) {
+    const div = document.createElement('div');
+    div.className = 'group-card';
+    div.onclick = function() { startQuiz(i); };
+    div.innerHTML = '<div><div class="gname">第 ' + (i+1) + ' 组</div><div class="ginfo">' + g.length + ' 个单词</div></div><div class="garrow">&#8250;</div>';
+    container.appendChild(div);
+  });
+}
+
+function renderErrorPage() {
+  const errors = getErrors();
+  const container = document.getElementById('errorList');
+  const clearContainer = document.getElementById('clearBtnContainer');
+  const entries = Object.entries(errors).sort(function(a,b) {
+    const rateA = a[1].wrong / a[1].total;
+    const rateB = b[1].wrong / b[1].total;
+    if (rateB !== rateA) return rateB - rateA;
+    return b[1].wrong - a[1].wrong;
+  });
+  if (entries.length === 0) {
+    container.innerHTML = '<div class="container"><div class="empty-state"><div class="icon">&#10004;</div><div>暂无错词记录</div><div style="margin-top:6px;font-size:12px">完成练习后，答错的单词会自动记录在这里</div></div></div>';
+    clearContainer.style.display = 'none';
+    return;
+  }
+  clearContainer.style.display = 'block';
+  container.innerHTML = entries.map(function(entry) {
+    const word = entry[0], data = entry[1];
+    const rate = Math.round((1 - data.wrong / data.total) * 100);
+    const color = rate >= 80 ? '#1a8a1a' : rate >= 50 ? '#b45309' : '#c41e3a';
+    return '<div class="error-card"><div><div class="eword">' + word + '</div><div style="font-size:11px;color:#999;margin-top:2px">词频: ' + getFreq(word) + '</div></div><div class="estats"><div style="color:' + color + ';font-weight:700;font-size:16px">' + rate + '%</div><div>答对 ' + (data.total - data.wrong) + '/' + data.total + '</div></div></div>';
+  }).join('');
+}
+
+function getFreq(word) {
+  const entry = allWords.find(function(w){return w[0] === word;});
+  return entry ? entry[1] : '?';
+}
+
+// ==================== QUIZ ====================
+function startQuiz(groupIndex) {
+  currentGroup = groupIndex;
+  currentQuestions = groups[groupIndex];
+  currentIndex = 0;
+  answered = false;
+  answerHistory = [];
+  showPage('quizPage');
+  renderQuestion();
+}
+
+function getPrefixLen(word) {
+  return Math.floor(word.length / 2);
+}
+
+function buildLetterInputs(suffixLen) {
+  let html = '';
+  for (let i = 0; i < suffixLen; i++) {
+    html += '<input type="text" class="letter-input" maxlength="1" data-index="' + i + '" />';
+  }
+  return html;
+}
+
+function renderQuestion() {
+  const word = currentQuestions[currentIndex];
+  const prefixLen = getPrefixLen(word);
+  const prefix = word.substring(0, prefixLen);
+  const suffixLen = word.length - prefixLen;
+  const pg = PG[word];
+  const content = document.getElementById('quizContent');
+
+  document.getElementById('quizBadge').textContent = '第 ' + (currentIndex + 1) + ' / ' + currentQuestions.length + ' 题';
+  document.getElementById('progressFill').style.width = ((currentIndex + 1) / currentQuestions.length * 100) + '%';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const prevBtn = document.getElementById('prevBtn');
+  prevBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
+
+  const history = answerHistory[currentIndex];
+  if (history) {
+    answered = true;
+  } else {
+    answered = false;
+    document.getElementById('checkBtn').style.display = 'inline-block';
+  }
+
+  const inputsHtml = buildLetterInputs(suffixLen);
+  const prefixHtml = '<span class="word-prefix">' + prefix + '</span>';
+
+  if (pg && pg.sentence) {
+    const blankHtml = prefixHtml + '<span class="letter-row">' + inputsHtml + '</span>';
+    const sentenceHtml = pg.sentence.replace(/___BLANK___/g, blankHtml);
+    const hintHtml = '前缀: ' + prefix + ' · 共' + word.length + '个字母';
+    content.innerHTML = '<div class="sentence-box">' + sentenceHtml + '</div><div class="hint-bar">' + hintHtml + '</div>';
+  } else {
+    const trans = translations[word.toLowerCase()] || translations[word] || '';
+    const transHtml = trans ? '<div class="translation-hint">中文提示: ' + trans + '</div>' : '';
+    const hintHtml = '前缀: ' + prefix + ' · 共' + word.length + '个字母 · 填写剩余 ' + suffixLen + ' 个字母';
+    content.innerHTML = transHtml + '<div class="word-display">' + prefixHtml + '<span class="letter-row">' + inputsHtml + '</span></div><div class="hint-bar">' + hintHtml + '</div>';
+  }
+
+  setupLetterInputs();
+
+  if (history) {
+    restoreAnswer(history);
+  }
+}
+
+function setupLetterInputs() {
+  const inputs = document.querySelectorAll('.letter-input');
+  inputs.forEach(function(input, i) {
+    input.addEventListener('input', function() {
+      input.value = input.value.toLowerCase();
+      if (input.value && i < inputs.length - 1) {
+        inputs[i + 1].focus();
+      }
+      checkAllFilled();
+    });
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !input.value && i > 0) {
+        inputs[i - 1].focus();
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!answered) checkAnswer();
+        else nextQuestion();
+      }
+      if (e.key === 'ArrowLeft' && i > 0) {
+        inputs[i - 1].focus();
+      }
+      if (e.key === 'ArrowRight' && i < inputs.length - 1) {
+        inputs[i + 1].focus();
+      }
+    });
+  });
+  if (inputs.length > 0) inputs[0].focus();
+}
+
+function checkAllFilled() {
+  const inputs = document.querySelectorAll('.letter-input');
+  let allFilled = true;
+  inputs.forEach(function(input) {
+    if (input.value) input.classList.add('filled');
+    else input.classList.remove('filled');
+    if (!input.value) allFilled = false;
+  });
+
+}
+
+function checkAnswer() {
+  if (answered) return;
+  const inputs = document.querySelectorAll('.letter-input');
+  if (inputs.length === 0) return;
+  const input = Array.from(inputs).map(function(i){return i.value.toLowerCase();}).join('');
+  const correct = currentQuestions[currentIndex].toLowerCase();
+  const pLen = getPrefixLen(correct);
+  const correctPrefix = correct.substring(0, pLen);
+  const correctSuffix = correct.substring(pLen);
+  const feedback = document.getElementById('feedback');
+  const isCorrect = (input === correctSuffix);
+  const pg = PG[correct];
+  const groupHint = pg ? '<br><span style="font-size:12px;font-weight:400;color:#666">同组词: ' + pg.groupWords.join(', ') + '</span>' : '';
+
+  recordError(correct, isCorrect);
+
+  if (isCorrect) {
+    feedback.className = 'feedback correct';
+    feedback.innerHTML = '&#10004; 正确！完整的单词是 <span class="correct-word">' + correctPrefix + input + '</span>' + groupHint;
+    inputs.forEach(function(inp){inp.style.borderBottomColor = '#1a8a1a'; inp.style.background = '#e6f7e6';});
+  } else {
+    const hint = input.length > 0 ? '你输入的是: <strong>' + correctPrefix + input + '</strong>' : '你还没有输入完整';
+    feedback.className = 'feedback incorrect';
+    feedback.innerHTML = '&#10008; 拼写不正确。<br>' + hint + '<br>正确的单词是 <span class="correct-word">' + correctPrefix + correctSuffix + '</span>' + groupHint;
+    inputs.forEach(function(inp){inp.style.borderBottomColor = '#c41e3a'; inp.style.background = '#fee8e8';});
+  }
+
+  answered = true;
+
+  answerHistory[currentIndex] = {
+    input: input,
+    isCorrect: isCorrect,
+    feedbackHtml: feedback.innerHTML,
+    feedbackClass: feedback.className
+  };
+
+  document.getElementById('checkBtn').style.display = 'none';
+  if (currentIndex < currentQuestions.length - 1) {
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    document.getElementById('nextBtn').textContent = '下一题';
+  } else {
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    document.getElementById('nextBtn').textContent = '完成，返回首页';
+  }
+  const prevBtn = document.getElementById('prevBtn');
+  prevBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function restoreAnswer(history) {
+  const inputs = document.querySelectorAll('.letter-input');
+  const correct = currentQuestions[currentIndex].toLowerCase();
+  const pLen = getPrefixLen(correct);
+  const correctSuffix = correct.substring(pLen);
+  const feedback = document.getElementById('feedback');
+
+  for (let i = 0; i < history.input.length && i < inputs.length; i++) {
+    inputs[i].value = history.input[i];
+    inputs[i].disabled = true;
+  }
+  inputs.forEach(function(inp) {
+    if (history.isCorrect) {
+      inp.style.borderBottomColor = '#1a8a1a';
+      inp.style.background = '#e6f7e6';
+    } else {
+      inp.style.borderBottomColor = '#c41e3a';
+      inp.style.background = '#fee8e8';
+    }
+  });
+
+  feedback.className = history.feedbackClass;
+  feedback.innerHTML = history.feedbackHtml;
+
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').textContent = currentIndex < currentQuestions.length - 1 ? '下一题' : '完成，返回首页';
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showPage('homePage');
+  }
+}
+
+function confirmExit() {
+  if (currentIndex > 0 && !answered) {
+    if (!confirm('当前练习尚未完成，确定要退出吗？')) return;
+  }
+  showPage('homePage');
+}
+
+renderHome();
+</script>
+</body>
+</html>
